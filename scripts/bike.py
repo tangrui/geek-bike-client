@@ -40,8 +40,8 @@ class GeekBike:
         GPIO.setup(self.config.input_pin, GPIO.IN, pull_up_down=GPIO.PUD_DOWN)
         GPIO.add_event_detect(
             self.config.input_pin,
-            GPIO.RISING,
-            # GPIO.FALLING,
+            # GPIO.RISING,
+            GPIO.FALLING,
             callback=self.__on_signal,
             bouncetime=self.config.bounce_time)
         self.logger.info('Setup photoelectric switch on GPIO PIN %s.',
