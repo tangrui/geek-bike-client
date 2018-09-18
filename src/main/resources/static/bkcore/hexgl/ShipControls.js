@@ -39,7 +39,7 @@ bkcore.hexgl.ShipControls = function(ctx)
 	this.maxShield = 1.0;
 	this.shieldDelay = 60;
 	this.shieldTiming = 0;
-	this.shieldDamage = 0.25;
+	this.shieldDamage = 0.01;
 	this.driftLerp = 0.35;
 	this.angularLerp = 0.35;
 
@@ -658,7 +658,7 @@ bkcore.hexgl.ShipControls.prototype.collisionCheck = function(dt)
 
 		// Shield
 		var sr = (this.getRealSpeed() / this.maxSpeed);
-		this.shield -= sr * sr * 0.8 * this.shieldDamage;
+		this.shield -= sr * sr * 0.5 * this.shieldDamage;
 
 		// Repulsion
 		this.repulsionVLeft.set(1,0,0);
