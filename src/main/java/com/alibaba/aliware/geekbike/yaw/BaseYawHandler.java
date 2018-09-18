@@ -65,7 +65,7 @@ public abstract class BaseYawHandler extends AbstractInterceptHandler implements
         }
     }
 
-    private void send() {
+    protected void send() {
         YawControl control = this.onSend();
         if (control != null) {
             this.messagingTemplate.convertAndSend(WEBSOCKET_YAW_TOPIC, control.name());

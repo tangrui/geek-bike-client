@@ -65,7 +65,7 @@ public abstract class BaseAccHandler extends AbstractInterceptHandler implements
         }
     }
 
-    private void send() {
+    protected void send() {
         AccControl control = this.onSend();
         if (control != null) {
             this.messagingTemplate.convertAndSend(WEBSOCKET_ACC_TOPIC, control.name());
