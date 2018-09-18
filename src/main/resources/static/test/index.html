@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Test Websocket</title>
+        <script src="/libs/sockjs.min.js"></script>
+        <script src="/libs/stomp.min.js"></script>
+        <script src="/test/app.js"></script>
+    </head>
+
+    <body onunload="disconnect()">
+        <button id="connect" onclick="connect()">Connect</button>
+        <button id="disconnect" onclick="disconnect()" disabled>Disconnect</button>
+    </body>
+</html>
