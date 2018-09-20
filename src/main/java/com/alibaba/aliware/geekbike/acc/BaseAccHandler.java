@@ -1,11 +1,15 @@
 package com.alibaba.aliware.geekbike.acc;
 
+import com.coreoz.wisp.Scheduler;
+import com.coreoz.wisp.schedule.Schedules;
 import io.moquette.interception.AbstractInterceptHandler;
 import io.moquette.interception.messages.InterceptPublishMessage;
 import org.jboss.aerogear.security.otp.Totp;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
+
+import java.time.Duration;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 
@@ -17,6 +21,16 @@ import static java.nio.charset.StandardCharsets.UTF_8;
 public abstract class BaseAccHandler extends AbstractInterceptHandler implements AccHandler {
 
     private static final Logger log = LoggerFactory.getLogger(BaseAccHandler.class);
+
+    /**
+     * 发送数据的冷却时间.
+     */
+    private static final int INTERVAL = 500;
+
+    /**
+     * 调度器.
+     */
+    private Scheduler scheduler = new Scheduler();
 
     /**
      * MQTT 加速度主题.
@@ -45,6 +59,10 @@ public abstract class BaseAccHandler extends AbstractInterceptHandler implements
 
     BaseAccHandler(SimpMessagingTemplate messagingTemplate) {
         this.messagingTemplate = messagingTemplate;
+
+        this.scheduler.schedule(
+            this::send,
+            Schedules.fixedDelaySchedule(Duration.ofMillis(INTERVAL)));
     }
 
     @Override
@@ -60,7 +78,7 @@ public abstract class BaseAccHandler extends AbstractInterceptHandler implements
             log.debug("acc token={}", token);
             if (TOTP.verify(token)) {
                 this.onReceive();
-                this.send();
+                this.onSend();
             }
         }
     }
@@ -73,6 +91,7 @@ public abstract class BaseAccHandler extends AbstractInterceptHandler implements
     }
 
     public void stop() {
+        this.scheduler.gracefullyShutdown();
         this.onStop();
     }
 
