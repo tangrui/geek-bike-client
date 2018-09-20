@@ -16,4 +16,6 @@
     <root level="INFO">
         <appender-ref ref="STDOUT"/>
     </root>
+
+    <logger name="com.alibaba.aliware.geekbike" level="INFO" />
 </configuration>
