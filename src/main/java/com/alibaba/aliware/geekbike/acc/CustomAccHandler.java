@@ -47,7 +47,7 @@ public class CustomAccHandler extends BaseAccHandler {
 
     private void computeAcc() {
         int acc = this.counter.get();
-        if (acc > THRESHOLD) {
+        if (acc == THRESHOLD) {
             this.control = AccControl.UP;
         } else {
             this.control = AccControl.DOWN;

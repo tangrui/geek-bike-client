@@ -22,7 +22,7 @@ public class CustomYawHandler extends BaseYawHandler {
     public void onReceive(double x, double y, double z) {
         if (z > THRESHOLD) {
             this.control = YawControl.LEFT;
-        } else if (z < -THRESHOLD) {
+        } else if (z > -THRESHOLD) {
             this.control = YawControl.RIGHT;
         } else {
             this.control = YawControl.AHEAD;
